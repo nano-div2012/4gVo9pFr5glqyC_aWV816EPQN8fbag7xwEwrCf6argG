@@ -1,11 +1,57 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>CART3R Remote Admin</title>
+<style>
+:root{--bg:#070708;--panel:#121214;--line:#51202a;--red:#ff304b;--muted:#a6a0a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#2a0b12 0,transparent 34%),var(--bg);color:#f7f2f3;font:15px system-ui,Arial,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:2px;color:var(--red)}.pill{border:1px solid #276342;color:#8be0ad;padding:6px 10px;border-radius:30px;font-size:12px}
+h1{font-size:clamp(27px,5vw,42px);margin:28px 0 5px;letter-spacing:1px}.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card{background:linear-gradient(145deg,#171316,#101012);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 8px 30px #0006}
+.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}.value{font-size:22px;font-weight:750;margin-top:8px}.accent{color:var(--red)}
+section{margin-top:22px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{background:#301018;color:#fff;border:1px solid #8b2638;padding:11px 15px;border-radius:10px;font-weight:650;cursor:pointer}
+button:hover{background:#501522}.notice{margin-top:14px;color:#d7cbd0;min-height:22px}
+.list{display:grid;gap:10px}.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #302329}
+small,footer{color:var(--muted)}footer{margin:28px 0 8px;font-size:12px}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">◈ CART3R / REMOTE ADMIN</div><div class="pill">● DEMO MODE · LOCAL ONLY</div></div>
+  <h1>COMMAND <span class="accent">DASHBOARD</span></h1>
+  <p class="sub">Consent-first device management interface · Demo values only</p>
+  <div class="grid">
+    <div class="card"><div class="label">Connection</div><div class="value accent">LOCAL DEMO</div><small>No remote session active</small></div>
+    <div class="card"><div class="label">Device status</div><div class="value">This device</div><small>Visible local dashboard</small></div>
+    <div class="card"><div class="label">Battery</div><div class="value">Demo · 87%</div><small>Illustrative value, not live data</small></div>
+  </div>
+  <section class="card">
+    <div class="label">Quick actions</div>
+    <div class="actions">
+      <button onclick="say('Dashboard refreshed. Demo values remain illustrative.')">Refresh demo</button>
+      <button onclick="say('No device is paired. Pairing is not implemented in this demo.')">Device pairing</button>
+      <button onclick="say('No remote commands are enabled in this safe demo.')">Command console</button>
+    </div>
+    <div class="notice" id="notice" role="status" aria-live="polite">Ready. No device connected.</div>
+  </section>
+  <section class="card">
+    <div class="label">Security & privacy</div>
+    <div class="list">
+      <div class="item"><span>Visible user consent</span><strong class="accent">Required</strong></div>
+      <div class="item"><span>Authentication</span><strong>Not configured</strong></div>
+      <div class="item"><span>Remote access</span><strong>Disabled</strong></div>
+      <div class="item"><span>Camera / microphone</span><strong>Not requested</strong></div>
+    </div>
+  </section>
+  <footer>CART3R REMOTE ADMIN · VERSION 1.0 · SAFE UI PROTOTYPE</footer>
+</div>
+<script>
+function say(message){document.getElementById('notice').textContent=message;}
+</script>
 </body>
 </html>
